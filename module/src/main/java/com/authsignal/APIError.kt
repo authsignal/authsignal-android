@@ -59,4 +59,7 @@ object SdkErrorCodes {
   const val InvalidCredential = "invalid_credential"
   const val UnknownCredential = "unknown_credential"
   const val InvalidPinFormat = "invalid_pin_format"
+  const val StrongBoxUnavailable = "strongbox_unavailable"
+  const val StrongBoxKeyNotConfirmed = "strongbox_key_not_confirmed"
+  const val KeyLookupError = "key_lookup_error"
 }
