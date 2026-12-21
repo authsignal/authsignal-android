@@ -65,7 +65,7 @@ val response = authsignal.inapp.addCredential(
 
 Notes:
 
-- An existing key is never replaced, including keys under legacy aliases. To switch an existing credential to a StrongBox key, remove the credential with `removeCredential` and then add it again.
+- With `Preferred` and `Required`, an existing key is never replaced, including keys under legacy aliases. (`Default` is unchanged from earlier versions.) To switch an existing credential to a StrongBox key, remove the credential with `removeCredential` and then add it again.
 - The policy keeps the existing `userAuthenticationRequired`, `timeout` and `authorizationType` settings.
 - If the existing key cannot be looked up, `Preferred` and `Required` return `key_lookup_error` rather than generating a new key.
 - StrongBox is a client-side property only. Authsignal does not verify, and has no proof of, the hardware that backs a credential's key.
