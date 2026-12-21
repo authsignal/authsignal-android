@@ -7,6 +7,7 @@ import com.authsignal.PinManager
 import com.authsignal.RetryPolicy
 import com.authsignal.SdkErrorCodes
 import com.authsignal.Signer
+import com.authsignal.StrongBoxPolicy
 import com.authsignal.TokenCache
 import com.authsignal.inapp.api.InAppAPI
 import com.authsignal.inapp.api.models.*
@@ -44,6 +45,35 @@ class AuthsignalInApp(
     username: String? = null,
     performAttestation: Boolean = false,
   ): AuthsignalResponse<AppCredential> {
+    return addCredential(
+      token = token,
+      deviceName = deviceName,
+      userAuthenticationRequired = userAuthenticationRequired,
+      timeout = timeout,
+      authorizationType = authorizationType,
+      username = username,
+      performAttestation = performAttestation,
+      strongBoxPolicy = StrongBoxPolicy.Default,
+    )
+  }
+
+  /**
+   * Adds an in-app credential, optionally requesting that its signing key is StrongBox-backed.
+   *
+   * This is a separate overload (with a required [strongBoxPolicy]) so the signature of
+   * the existing [addCredential] is unchanged. See [StrongBoxPolicy] for the behaviour of each policy.
+   * StrongBox is a client-side property only: it is not verified by, or reported to, Authsignal.
+   */
+  suspend fun addCredential(
+    token: String? = null,
+    deviceName: String? = null,
+    userAuthenticationRequired: Boolean = false,
+    timeout: Int = 0,
+    authorizationType: Int = 0,
+    username: String? = null,
+    performAttestation: Boolean = false,
+    strongBoxPolicy: StrongBoxPolicy,
+  ): AuthsignalResponse<AppCredential> {
     val userToken = token ?: TokenCache.shared.token ?: return TokenCache.shared.handleTokenNotSetError()
 
     val publicKeyResponse = keyManager.getOrCreatePublicKey(
@@ -51,6 +81,7 @@ class AuthsignalInApp(
       timeout,
       authorizationType,
       username,
+      strongBoxPolicy,
     )
 
     val publicKey = publicKeyResponse.data ?: return AuthsignalResponse(
